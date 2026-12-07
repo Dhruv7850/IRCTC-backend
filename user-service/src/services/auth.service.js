@@ -2,7 +2,9 @@ const bcrypt = require('bcryptjs');
 const { BadRequestError, ConflictError, ForbiddenError } = require("../utils/error");
 const { generateAndStoreOTP, verifyOtp } = require("../utils/otp");
 const { sendOtpEmail, verifyOtpEmail } = require("../utils/email");
+const notificationProducer = require('../kafka/producer/notification.producer')
 const prisma = require("../config/prisma");
+const logger = require('../config/logger');
 const { generateRefreshToken, generateAccessToken, verifyRefreshToken } = require('../utils/auth');
 const jwt =  require("jsonwebtoken");
 const {redis} = require('../config/redis');
@@ -52,7 +54,7 @@ const verifyOTP = async(otpSessionId, otp) => {
             emailVerified: true
         }
     });
-    await verifyOtpEmail(meta);
+    await notificationProducer.sendWelcomeEmail(meta.email, meta.firstName);
     return user;
 }
 
