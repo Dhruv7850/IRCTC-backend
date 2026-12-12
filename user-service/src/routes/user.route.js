@@ -1,9 +1,10 @@
 const express = require('express');
-const {requiredAuth} = require('../middlewares/auth.middleware');
+
 const {getProfile} = require('../controllers/user.controller');
+const { getUserContext } = require('../middlewares/getUserContext.middleware');
 
 const router = express.Router();
 
-router.get("/get-profile", requiredAuth, getProfile);
+router.get("/profile", getUserContext, getProfile);
 
 module.exports = router;
