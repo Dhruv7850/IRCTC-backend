@@ -64,9 +64,16 @@ class CircuitBreaker{
 //Circuit breaker for each service
 const circuitBreakers = {
     userService: new CircuitBreaker('user-service'),
+    adminService: new CircuitBreaker('admin-service'),
     bookingService: new CircuitBreaker('booking-service'),
     searchService : new CircuitBreaker('search-service')
 }
+
+const adminServicePaths = {
+     'admins/stations/station': '/admin/station',
+     'admin/station': '/admin/station',
+     'admin/train': '/trains/train',
+};
 
 async function forwardRequest(serviceUrl, path, method, data, headers, circuitBreaker) {
      const url = `${serviceUrl}${path}`;
@@ -174,6 +181,8 @@ function createProxy(serviceName, serviceUrl) {
                const servicePath =
                     serviceName === 'userService'
                          ? '/api/v1/' + pathParts.slice(resourceIndex).join('/')
+                         : serviceName === 'adminService'
+                              ? adminServicePaths[pathParts.join('/')] || '/' + pathParts.join('/')
                          : '/' + pathParts.slice(resourceIndex).join('/');
 
                const result = await forwardRequest(

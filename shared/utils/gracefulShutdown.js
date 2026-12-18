@@ -66,6 +66,16 @@ function closeHttpServer(server, logger, graceMs = 10_000) {
      });
 }
 
+function readinessDrainStep(markShuttingDown, delayMs) {
+     return {
+          name: 'readiness drain',
+          fn: () => new Promise((resolve) => {
+               markShuttingDown();
+               setTimeout(resolve, delayMs);
+          }),
+     };
+}
+
 /**
  * @param {object}   opts
  * @param {object}   opts.logger
@@ -113,4 +123,4 @@ function installGracefulShutdown({ logger, steps, timeoutMs = 30_000 }) {
      return { shutdown, isShuttingDown: () => shuttingDown };
 }
 
-module.exports = { installGracefulShutdown, closeHttpServer };
+module.exports = { installGracefulShutdown, closeHttpServer, readinessDrainStep };

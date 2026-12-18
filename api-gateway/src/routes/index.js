@@ -8,6 +8,7 @@ const { config } = require('../config');
 const router = express.Router();
 
 const userServiceProxy = createProxy('userService', config.SERVICES.USER_SERVICE_URL);
+const adminServiceProxy = createProxy('adminService', config.SERVICES.ADMIN_SERVICE_URL);
 
 router.post(
     '/users/auth/login',
@@ -20,6 +21,30 @@ router.get(
     '/users/user/profile',
     requiredAuth,
     userServiceProxy
+)
+
+router.post(
+    '/admins/stations/station',
+    requiredAuth,
+    adminServiceProxy
+)
+
+router.post(
+    '/trains/train',
+    requiredAuth,
+    adminServiceProxy
+)
+
+router.post(
+    '/admin/station',
+    requiredAuth,
+    adminServiceProxy
+)
+
+router.post(
+    '/admin/train',
+    requiredAuth,
+    adminServiceProxy
 )
 
 //Gateway health

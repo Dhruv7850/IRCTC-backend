@@ -34,6 +34,7 @@
     "winston": "^3.19.0"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
     "prisma": "^7.10.1"
   }
 }
