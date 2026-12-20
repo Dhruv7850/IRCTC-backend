@@ -71,8 +71,11 @@ const circuitBreakers = {
 
 const adminServicePaths = {
      'admins/stations/station': '/admin/station',
+     'admins/schedules/schedule': '/schedules/schedule',
      'admin/station': '/admin/station',
      'admin/train': '/trains/train',
+     'trains/route': '/trains/route',
+     'admin/trains/route': '/trains/route',
 };
 
 async function forwardRequest(serviceUrl, path, method, data, headers, circuitBreaker) {
@@ -178,11 +181,26 @@ function createProxy(serviceName, serviceUrl) {
                // Gateway: /api/users/user/profile -> Service: /api/v1/user/profile
                const pathParts = req.path.split('/').filter(Boolean);
                const resourceIndex = pathParts[0] === 'users' ? 1 : 0;
+               const isAdminTrainDetailsRequest =
+                    pathParts[0] === 'admin' &&
+                    pathParts[1] === 'trains' &&
+                    pathParts[2] === 'train' &&
+                    pathParts[3];
+               const isAdminScheduleCancellationRequest =
+                    pathParts[0] === 'admins' &&
+                    pathParts[1] === 'schedules' &&
+                    pathParts[2] === 'schedule' &&
+                    pathParts[3] &&
+                    pathParts[4] === 'cancel';
                const servicePath =
                     serviceName === 'userService'
                          ? '/api/v1/' + pathParts.slice(resourceIndex).join('/')
                          : serviceName === 'adminService'
-                              ? adminServicePaths[pathParts.join('/')] || '/' + pathParts.join('/')
+                                ? isAdminScheduleCancellationRequest
+                                     ? '/schedules/schedule/' + encodeURIComponent(pathParts[3]) + '/cancel'
+                                     : isAdminTrainDetailsRequest
+                                    ? '/trains/train/' + encodeURIComponent(pathParts[3])
+                                    : adminServicePaths[pathParts.join('/')] || '/' + pathParts.join('/')
                          : '/' + pathParts.slice(resourceIndex).join('/');
 
                const result = await forwardRequest(

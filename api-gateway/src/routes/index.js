@@ -30,6 +30,24 @@ router.post(
 )
 
 router.post(
+    '/admins/schedules/schedule',
+    requiredAuth,
+    adminServiceProxy
+)
+
+router.get(
+    '/admins/schedules/schedule',
+    requiredAuth,
+    adminServiceProxy
+)
+
+router.patch(
+    '/admins/schedules/schedule/:scheduleId/cancel',
+    requiredAuth,
+    adminServiceProxy
+)
+
+router.post(
     '/trains/train',
     requiredAuth,
     adminServiceProxy
@@ -43,6 +61,24 @@ router.post(
 
 router.post(
     '/admin/train',
+    requiredAuth,
+    adminServiceProxy
+)
+
+router.get(
+    '/admin/trains/train/:trainId',
+    requiredAuth,
+    adminServiceProxy
+)
+
+router.post(
+    '/trains/route',
+    requiredAuth,
+    adminServiceProxy
+)
+
+router.post(
+    '/admin/trains/route',
     requiredAuth,
     adminServiceProxy
 )

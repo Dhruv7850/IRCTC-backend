@@ -1,6 +1,6 @@
 const express = require("express");
 const { getUserContext } = require("../middlewares/getUserContext");
-const { createTrain } = require("../controllers/train.controller");
+const { createTrain, createRoute, getTrainById } = require("../controllers/train.controller");
 
 const router = express.Router();
 
@@ -9,4 +9,6 @@ router.get("/", getUserContext, (req, res) => {
 });
 
 router.post("/train", getUserContext, createTrain)
+router.post("/route", getUserContext, createRoute)
+router.get("/train/:trainId", getUserContext, getTrainById)
 module.exports = router;
