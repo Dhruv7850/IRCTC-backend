@@ -1,12 +1,10 @@
 const express = require("express");
 const { getUserContext } = require("../middlewares/getUserContext");
-const { createTrain, createRoute, getTrainById } = require("../controllers/train.controller");
+const { createTrain, createRoute, getTrainById, getAllTrains } = require("../controllers/train.controller");
 
 const router = express.Router();
 
-router.get("/", getUserContext, (req, res) => {
-  res.status(501).json({ success: false, message: "Train routes are not implemented" });
-});
+router.get("/", getUserContext, getAllTrains);
 
 router.post("/train", getUserContext, createTrain)
 router.post("/route", getUserContext, createRoute)

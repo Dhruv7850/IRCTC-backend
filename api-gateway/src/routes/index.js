@@ -9,6 +9,7 @@ const router = express.Router();
 
 const userServiceProxy = createProxy('userService', config.SERVICES.USER_SERVICE_URL);
 const adminServiceProxy = createProxy('adminService', config.SERVICES.ADMIN_SERVICE_URL);
+const searchServiceProxy = createProxy('searchService', config.SERVICES.SEARCH_SERVICE_URL);
 
 router.post(
     '/users/auth/login',
@@ -21,6 +22,18 @@ router.get(
     '/users/user/profile',
     requiredAuth,
     userServiceProxy
+)
+
+router.get(
+    '/search/trains',
+    endpointRateLimit(60, 60000, 'GET:/search/trains'),
+    searchServiceProxy
+)
+
+router.get(
+    '/search/autocomplete',
+    endpointRateLimit(120, 60000, 'GET:/search/autocomplete'),
+    searchServiceProxy
 )
 
 router.post(
@@ -61,6 +74,12 @@ router.post(
 
 router.post(
     '/admin/train',
+    requiredAuth,
+    adminServiceProxy
+)
+
+router.get(
+    '/admin/trains',
     requiredAuth,
     adminServiceProxy
 )

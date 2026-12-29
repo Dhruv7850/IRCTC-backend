@@ -130,8 +130,25 @@ const getTrainById = async(id)=>{
 
     return train;
 }
+const getAllTrains = async () => {
+     return prisma.train.findMany({
+          include: {
+               seats: { orderBy: { seatNumber: 'asc' } },
+               route: {
+                    include: {
+                         routeStations: {
+                              include: { station: true },
+                              orderBy: { sequenceNumber: 'asc' },
+                         },
+                    },
+               },
+          },
+          orderBy: { trainNumber: 'asc' },
+     });
+};
 module.exports={
     createTrain,
     createRoute,
-    getTrainById
+    getTrainById,
+    getAllTrains
 }

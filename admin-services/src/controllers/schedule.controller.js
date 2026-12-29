@@ -19,38 +19,21 @@ exports.createSchedule = asyncHandler(async(req, res)=>{
     })
 })
 
-exports.getAllSchedules = asyncHandler(async(req, res)=>{
-    const {status, date} = req.query;
-    const parsedDate = date && new Date(`${date}T00:00:00.000Z`);
+exports.cancelSchedule = asyncHandler(async(req, res) =>{
+     const {scheduleId} = req.params;
+     if(!scheduleId){
+          throw new BadRequestError("ScheduleId is missing");
+     }
 
-    if(status && !["ACTIVE", "CANCELLED"].includes(status)){
-        throw new BadRequestError("Status must be ACTIVE or CANCELLED");
-    }
-    if(date && (
-        !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
-        Number.isNaN(parsedDate.getTime()) ||
-        parsedDate.toISOString().slice(0, 10) !== date
-    )){
-        throw new BadRequestError("Date must use YYYY-MM-DD format");
-    }
-
-    const schedules = await scheduleService.getAllSchedules(req.query);
-    return res.status(200).json({
-        success: true,
-        data: schedules
-    });
+     const schedule = await scheduleService.cancelSchedule(scheduleId);
+     return res.status(200).json({
+          success: true,
+          message: "Schedule cancelled",
+          data: schedule
+     })
 })
 
-exports.cancelSchedule = asyncHandler(async(req, res)=>{
-    const {scheduleId} = req.params;
-    if(!scheduleId){
-        throw new BadRequestError("Schedule id is required");
-    }
-
-    const schedule = await scheduleService.cancelSchedule(scheduleId);
-    return res.status(200).json({
-        success: true,
-        message: "Schedule cancelled successfully",
-        data: schedule
-    });
-})
+exports.getAllSchedules = asyncHandler(async(req, res) =>{
+     const schedules = await scheduleService.getAllSchedules(req.query);
+     res.status(200).json({ success: true, data: schedules });
+});

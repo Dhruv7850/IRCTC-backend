@@ -74,6 +74,7 @@ const adminServicePaths = {
      'admins/schedules/schedule': '/schedules/schedule',
      'admin/station': '/admin/station',
      'admin/train': '/trains/train',
+     'admin/trains': '/trains',
      'trains/route': '/trains/route',
      'admin/trains/route': '/trains/route',
 };
